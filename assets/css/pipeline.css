@@ -1,0 +1,48 @@
+/* Self-contained interactive pipeline widget — embeddable on any page, theme-independent.
+   Everything is scoped under .cpipe with a local dark palette (the 3D viewer is dark anyway). */
+.cpipe{
+  --cp-panel:#161626; --cp-panel2:#1d1d30; --cp-line:#262640; --cp-ink:#e7e7f5;
+  --cp-mut:#a3a3c2; --cp-dim:#6c6c8a; --cp-blue:#89b4fa; --cp-mauve:#cba6f7;
+  --cp-teal:#94e2d5; --cp-hot:#ff5d5d; --cp-r:18px;
+  background:linear-gradient(180deg,#0e0e1a,#0a0a12);border:1px solid var(--cp-line);
+  border-radius:22px;padding:30px;color:var(--cp-ink);
+  font-family:Inter,system-ui,sans-serif;box-shadow:0 18px 60px -24px rgba(0,0,0,.7);
+}
+.cpipe-eyebrow{font:700 12px/1 "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--cp-mauve)}
+.cpipe-eyebrow + h3{font-size:clamp(22px,3vw,30px);margin:8px 0 6px;letter-spacing:-.02em;color:var(--cp-ink)}
+.cpipe-lede{color:var(--cp-mut);font-size:15.5px;max-width:64ch;margin:0 0 22px}
+.cpipe-lede b{color:var(--cp-ink)}
+
+.cpipe-track{display:flex;margin:6px 0 24px}
+.cpipe-step{flex:1;position:relative;text-align:center;cursor:pointer;padding-top:6px}
+.cpipe-step::before{content:"";position:absolute;top:28px;left:-50%;width:100%;height:3px;background:var(--cp-line);z-index:0}
+.cpipe-step:first-child::before{display:none}
+.cpipe-step.done::before,.cpipe-step.active::before{
+  background:linear-gradient(90deg,var(--cp-mauve),var(--cp-blue));background-size:200% 100%;animation:cpflow 1.4s linear infinite}
+@keyframes cpflow{0%{background-position:200% 0}100%{background-position:0 0}}
+.cpipe-dot{position:relative;z-index:1;width:46px;height:46px;margin:0 auto;border-radius:50%;display:grid;place-items:center;
+  font:700 18px/1 "JetBrains Mono",monospace;background:var(--cp-panel2);border:2px solid var(--cp-line);color:var(--cp-mut);transition:.3s}
+.cpipe-step.done .cpipe-dot{border-color:var(--cp-mauve);color:var(--cp-mauve)}
+.cpipe-step.active .cpipe-dot{border-color:var(--cp-blue);color:#fff;background:#1b2540;box-shadow:0 0 0 6px rgba(137,180,250,.16);animation:cppulse 1.8s ease-in-out infinite}
+@keyframes cppulse{0%,100%{box-shadow:0 0 0 6px rgba(137,180,250,.14)}50%{box-shadow:0 0 0 11px rgba(137,180,250,.05)}}
+.cpipe-step .ct{margin-top:10px;font-size:13.5px;font-weight:700;color:var(--cp-ink)}
+.cpipe-step .cm{font:600 10.5px/1.4 "JetBrains Mono",monospace;color:var(--cp-dim);margin-top:3px;padding:0 4px}
+.cpipe-step.active .ct{color:var(--cp-blue)}
+
+.cpipe-body{display:grid;grid-template-columns:.92fr 1.08fr;gap:22px;align-items:stretch}
+.cpipe-detail{background:var(--cp-panel);border:1px solid var(--cp-line);border-radius:var(--cp-r);padding:24px}
+.cpipe-detail .cn{font:700 12px/1 "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--cp-mauve);text-transform:uppercase}
+.cpipe-detail h4{font-size:22px;margin:8px 0 2px;color:var(--cp-ink)}
+.cpipe-detail .meth{font:600 13px/1 "JetBrains Mono",monospace;color:var(--cp-teal);margin-bottom:14px}
+.cpipe-detail p{color:var(--cp-mut);font-size:15px;margin:0}
+.cpipe-detail .ov{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.cpipe-detail .ov span{font:600 12px/1 "JetBrains Mono",monospace;color:var(--cp-ink);background:var(--cp-panel2);border:1px solid var(--cp-line);border-radius:9px;padding:8px 11px}
+.cpipe-detail .ov b{color:var(--cp-teal)}
+.cpipe-view{position:relative;min-height:360px;border-radius:var(--cp-r);border:1px solid var(--cp-line);
+  background:radial-gradient(120% 120% at 35% 12%,#16162a,#0a0a14);overflow:hidden}
+.cpipe-cap{position:absolute;left:14px;bottom:12px;z-index:3;font:600 12px/1.4 "JetBrains Mono",monospace;color:var(--cp-mut)}
+.cpipe-cap b{color:var(--cp-hot)}
+.cpipe-auto{position:absolute;top:12px;right:14px;z-index:4;cursor:pointer;width:32px;height:32px;border-radius:50%;
+  display:grid;place-items:center;background:#0008;border:1px solid var(--cp-line);color:var(--cp-mut)}
+.cpipe-auto:hover{color:#fff}
+@media(max-width:820px){.cpipe-body{grid-template-columns:1fr}.cpipe-step .cm{display:none}}

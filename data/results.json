@@ -1,0 +1,455 @@
+{
+  "meta": {
+    "rt_298_kcal": 0.5925,
+    "mald_paper": 0.495,
+    "rate_ruler_note": "At 298 K, RT = 0.5925 kcal/mol, so k scales as exp(dE/RT): ~5.4x per 1 kcal/mol of barrier change.",
+    "honesty": "Rates are k(298 K), cm^3 molecule^-1 s^-1. Partial molecules are lower bounds. JKTS differences are reproduction findings under active study."
+  },
+  "molecules": [
+    {
+      "name": "methane",
+      "formula": "CH4",
+      "class": "clean",
+      "complete": true,
+      "note": "reproduces paper to 1.01x after the C1 OH-q_elec correction",
+      "k_ours": 3.49e-15,
+      "k_paper": 2.28e-15,
+      "k_expt": 6.68e-15,
+      "ours_over_paper": 1.531,
+      "ours_over_expt": 0.522,
+      "paper_over_expt": 0.341,
+      "direction": "under"
+    },
+    {
+      "name": "ethane",
+      "formula": "C2H6",
+      "class": "clean",
+      "complete": true,
+      "note": "",
+      "k_ours": 6.9e-14,
+      "k_paper": 2.99e-14,
+      "k_expt": 2.49e-13,
+      "ours_over_paper": 2.308,
+      "ours_over_expt": 0.277,
+      "paper_over_expt": 0.12,
+      "direction": "under"
+    },
+    {
+      "name": "propane",
+      "formula": "C3H8",
+      "class": "clean",
+      "complete": true,
+      "note": "",
+      "k_ours": 4.32e-13,
+      "k_paper": 4.05e-13,
+      "k_expt": 1.11e-12,
+      "ours_over_paper": 1.067,
+      "ours_over_expt": 0.389,
+      "paper_over_expt": 0.365,
+      "direction": "under"
+    },
+    {
+      "name": "methanol",
+      "formula": "CH4O",
+      "class": "clean",
+      "complete": true,
+      "note": "reproduces paper to 1.01x after C1",
+      "k_ours": 1.23e-13,
+      "k_paper": 8.07e-14,
+      "k_expt": 8.78e-13,
+      "ours_over_paper": 1.524,
+      "ours_over_expt": 0.14,
+      "paper_over_expt": 0.092,
+      "direction": "under"
+    },
+    {
+      "name": "ethanol",
+      "formula": "C2H6O",
+      "class": "alcohol",
+      "complete": true,
+      "note": "complete site set, still ~19x below paper -> barrier/TS, not missing sites",
+      "k_ours": 5.15e-13,
+      "k_paper": 6.51e-12,
+      "k_expt": 3.33e-12,
+      "ours_over_paper": 0.079,
+      "ours_over_expt": 0.155,
+      "paper_over_expt": 1.955,
+      "direction": "over"
+    },
+    {
+      "name": "propanol",
+      "formula": "C3H8O",
+      "class": "alcohol",
+      "complete": false,
+      "note": "4/5 sites: lower bound",
+      "k_ours": 6.07e-13,
+      "k_paper": 4.43e-12,
+      "k_expt": 5.86e-12,
+      "ours_over_paper": 0.137,
+      "ours_over_expt": 0.104,
+      "paper_over_expt": 0.756,
+      "direction": "under"
+    },
+    {
+      "name": "acetaldehyde",
+      "formula": "C2H4O",
+      "class": "aldehyde",
+      "complete": true,
+      "note": "complete, ~31x below paper; dominant CHO site is submerged-barrier (Eckart kappa=1 fallback)",
+      "k_ours": 1.92e-12,
+      "k_paper": 3.93e-11,
+      "k_expt": 1.49e-11,
+      "ours_over_paper": 0.049,
+      "ours_over_expt": 0.129,
+      "paper_over_expt": 2.638,
+      "direction": "over"
+    },
+    {
+      "name": "propionaldehyde",
+      "formula": "C3H6O",
+      "class": "aldehyde",
+      "complete": true,
+      "note": "complete (4/4), ~20x below paper",
+      "k_ours": 2.65e-12,
+      "k_paper": 3.56e-11,
+      "k_expt": 1.99e-11,
+      "ours_over_paper": 0.074,
+      "ours_over_expt": 0.133,
+      "paper_over_expt": 1.789,
+      "direction": "over"
+    }
+  ],
+  "branching": {
+    "acetaldehyde": [
+      {
+        "site": "C2H4O_H1",
+        "h_index": 3,
+        "donor_el": "C",
+        "branching": 0.0009,
+        "k_site": 1.7590440766126963e-15,
+        "kappa_ours": 1.933,
+        "imag_freq": -801.6
+      },
+      {
+        "site": "C2H4O_H2",
+        "h_index": 6,
+        "donor_el": "C",
+        "branching": 0.9991,
+        "k_site": 1.9151796713960098e-12,
+        "kappa_ours": 1.0,
+        "imag_freq": -112.6
+      }
+    ],
+    "ethane": [
+      {
+        "site": "C2H6_H1",
+        "h_index": 2,
+        "donor_el": "C",
+        "branching": 0.6667,
+        "k_site": 1.5337975893065858e-14,
+        "kappa_ours": 1.264,
+        "imag_freq": -479.3
+      },
+      {
+        "site": "C2H6_H2",
+        "h_index": 5,
+        "donor_el": "C",
+        "branching": 0.3333,
+        "k_site": 7.668803994999467e-15,
+        "kappa_ours": 1.264,
+        "imag_freq": -479.3
+      }
+    ],
+    "ethanol": [
+      {
+        "site": "C2H6O_H1",
+        "h_index": 3,
+        "donor_el": "C",
+        "branching": 0.0699,
+        "k_site": 3.154434030579255e-14,
+        "kappa_ours": 3.129,
+        "imag_freq": -684.9
+      },
+      {
+        "site": "C2H6O_H2",
+        "h_index": 6,
+        "donor_el": "C",
+        "branching": 0.4651,
+        "k_site": 2.0999895889692242e-13,
+        "kappa_ours": 0.996,
+        "imag_freq": -224.5
+      },
+      {
+        "site": "C2H6O_H3",
+        "h_index": 7,
+        "donor_el": "C",
+        "branching": 0.4651,
+        "k_site": 2.100133585028045e-13,
+        "kappa_ours": 0.996,
+        "imag_freq": -224.5
+      }
+    ],
+    "formaldehyde": [
+      {
+        "site": "CH2O_H1",
+        "h_index": 2,
+        "donor_el": "C",
+        "branching": null,
+        "k_site": null,
+        "kappa_ours": null,
+        "imag_freq": -119.5
+      }
+    ],
+    "methane": [
+      {
+        "site": "CH4_H1",
+        "h_index": 1,
+        "donor_el": "C",
+        "branching": null,
+        "k_site": null,
+        "kappa_ours": null,
+        "imag_freq": -1045.7
+      }
+    ],
+    "methanol": [
+      {
+        "site": "CH4O_H1",
+        "h_index": 2,
+        "donor_el": "C",
+        "branching": 1.0,
+        "k_site": 4.110054671157318e-14,
+        "kappa_ours": 1.052,
+        "imag_freq": -231.0
+      }
+    ],
+    "n-butanol": [
+      {
+        "site": "C4H10O_H1",
+        "h_index": 5,
+        "donor_el": "C",
+        "branching": null,
+        "k_site": null,
+        "kappa_ours": null,
+        "imag_freq": -420.7
+      },
+      {
+        "site": "C4H10O_H2",
+        "h_index": 8,
+        "donor_el": "C",
+        "branching": 0.1892,
+        "k_site": 1.0227633010532031e-13,
+        "kappa_ours": 1.0,
+        "imag_freq": -588.7
+      },
+      {
+        "site": "C4H10O_H3",
+        "h_index": 9,
+        "donor_el": "C",
+        "branching": 0.4117,
+        "k_site": 2.2255321686186169e-13,
+        "kappa_ours": 1.0,
+        "imag_freq": -568.4
+      },
+      {
+        "site": "C4H10O_H4",
+        "h_index": 10,
+        "donor_el": "C",
+        "branching": 0.399,
+        "k_site": 2.1567913002933413e-13,
+        "kappa_ours": 1.0,
+        "imag_freq": -272.8
+      },
+      {
+        "site": "C4H10O_H5",
+        "h_index": 11,
+        "donor_el": "C",
+        "branching": null,
+        "k_site": null,
+        "kappa_ours": null,
+        "imag_freq": -345.8
+      },
+      {
+        "site": "C4H10O_H6",
+        "h_index": 12,
+        "donor_el": "C",
+        "branching": null,
+        "k_site": null,
+        "kappa_ours": null,
+        "imag_freq": -124.7
+      },
+      {
+        "site": "C4H10O_H7",
+        "h_index": 13,
+        "donor_el": "C",
+        "branching": null,
+        "k_site": null,
+        "kappa_ours": null,
+        "imag_freq": -143.2
+      }
+    ],
+    "propane": [
+      {
+        "site": "C3H8_H1",
+        "h_index": 3,
+        "donor_el": "C",
+        "branching": 0.1085,
+        "k_site": 3.497332626313977e-14,
+        "kappa_ours": 1.28,
+        "imag_freq": -481.9
+      },
+      {
+        "site": "C3H8_H2",
+        "h_index": 6,
+        "donor_el": "C",
+        "branching": 0.3292,
+        "k_site": 1.0611358519100104e-13,
+        "kappa_ours": 1.014,
+        "imag_freq": -166.0
+      },
+      {
+        "site": "C3H8_H3",
+        "h_index": 7,
+        "donor_el": "C",
+        "branching": 0.5001,
+        "k_site": 1.6123157241345852e-13,
+        "kappa_ours": 1.014,
+        "imag_freq": -234.0
+      },
+      {
+        "site": "C3H8_H4",
+        "h_index": 8,
+        "donor_el": "C",
+        "branching": 0.0622,
+        "k_site": 2.0056409088330956e-14,
+        "kappa_ours": 1.28,
+        "imag_freq": -481.9
+      }
+    ],
+    "propanol": [
+      {
+        "site": "C3H8O_H1",
+        "h_index": 4,
+        "donor_el": "C",
+        "branching": 0.0423,
+        "k_site": 2.3698737121428194e-14,
+        "kappa_ours": 2.248,
+        "imag_freq": -549.6
+      },
+      {
+        "site": "C3H8O_H2",
+        "h_index": 7,
+        "donor_el": "C",
+        "branching": 0.3797,
+        "k_site": 2.12579267138711e-13,
+        "kappa_ours": 1.448,
+        "imag_freq": -318.3
+      },
+      {
+        "site": "C3H8O_H3",
+        "h_index": 8,
+        "donor_el": "C",
+        "branching": 0.2691,
+        "k_site": 1.5065416249075122e-13,
+        "kappa_ours": 1.403,
+        "imag_freq": -318.3
+      },
+      {
+        "site": "C3H8O_H4",
+        "h_index": 9,
+        "donor_el": "C",
+        "branching": 0.309,
+        "k_site": 1.72989938484294e-13,
+        "kappa_ours": 1.0,
+        "imag_freq": -200.1
+      }
+    ],
+    "propionaldehyde": [
+      {
+        "site": "C3H6O_H1",
+        "h_index": 4,
+        "donor_el": "C",
+        "branching": 0.025,
+        "k_site": 6.304824652779286e-14,
+        "kappa_ours": 2.82,
+        "imag_freq": -1106.3
+      },
+      {
+        "site": "C3H6O_H2",
+        "h_index": 7,
+        "donor_el": "C",
+        "branching": 0.0202,
+        "k_site": 5.096557442331734e-14,
+        "kappa_ours": 2.901,
+        "imag_freq": -1087.8
+      },
+      {
+        "site": "C3H6O_H3",
+        "h_index": 8,
+        "donor_el": "C",
+        "branching": 0.0202,
+        "k_site": 5.096537477916185e-14,
+        "kappa_ours": 2.901,
+        "imag_freq": -411.5
+      },
+      {
+        "site": "C3H6O_H4",
+        "h_index": 9,
+        "donor_el": "C",
+        "branching": 0.9347,
+        "k_site": 2.3601309781705778e-12,
+        "kappa_ours": 1.0,
+        "imag_freq": -102.9
+      }
+    ]
+  },
+  "basis_trend": [
+    {
+      "basis": "aug-cc-pVTZ",
+      "barrier": 2.083
+    },
+    {
+      "basis": "aug-cc-pVQZ",
+      "barrier": 2.175
+    },
+    {
+      "basis": "aug-cc-pV5Z",
+      "barrier": 2.304
+    },
+    {
+      "basis": "CBS (crude)",
+      "barrier": 2.44
+    }
+  ],
+  "rate_ruler": [
+    {
+      "dE": 0.5,
+      "factor": 2.33
+    },
+    {
+      "dE": 1.0,
+      "factor": 5.41
+    },
+    {
+      "dE": 1.5,
+      "factor": 12.57
+    },
+    {
+      "dE": 2.0,
+      "factor": 29.24
+    }
+  ],
+  "two_errors": {
+    "under": [
+      "methane",
+      "ethane",
+      "propane",
+      "methanol",
+      "propanol"
+    ],
+    "over": [
+      "ethanol",
+      "acetaldehyde",
+      "propionaldehyde"
+    ]
+  }
+}

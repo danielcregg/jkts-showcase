@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JKTS Reproduction &amp; Extension — OH-Radical H-Abstraction Kinetics</title>
+  <meta name="description" content="A reproduction study of the JKTS automated OH-radical H-abstraction kinetics tool on the MeluXina supercomputer. Preliminary, work in progress." />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/pipeline.css" />
+</head>
+<body>
+
+  <!-- Preliminary banner -->
+  <div class="banner" role="alert">
+    Preliminary reproduction study · work in progress.
+  </div>
+
+  <!-- Sticky nav -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-mark">OH&bull;</span>
+        <span class="brand-text">JKTS&nbsp;Repro</span>
+      </a>
+      <nav class="nav-links" aria-label="Section navigation">
+        <a href="#about">What &amp; Why</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#reproduction">Reproduction</a>
+        <a href="#experiment">vs Experiment</a>
+        <a href="#diagnosis">Diagnosing</a>
+        <a href="#differences">Conventions</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="chemistry.html" style="color:#cba6f7;font-weight:700">3D Showcase ↗</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+        <span class="ico-sun">&#9728;</span><span class="ico-moon">&#9790;</span>
+      </button>
+      <button class="nav-burger" id="navBurger" aria-label="Open menu">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-eyebrow reveal">Computational atmospheric chemistry &middot; MeluXina (EuroHPC)</div>
+      <h1 class="hero-title reveal">
+        Reproducing, validating &amp; extending<br />
+        <span class="grad">automated OH-radical kinetics</span>
+      </h1>
+      <p class="hero-sub reveal">
+        A careful reproduction study of the <strong>JKTS</strong> tool that turns a molecular structure
+        into a rate constant <em>k(T)</em> for the reaction that cleans our atmosphere &mdash; built,
+        stress-tested and extended on a EuroHPC supercomputer.
+      </p>
+      <div class="hero-cta reveal">
+        <a href="#reproduction" class="btn btn-primary">See the results</a>
+        <a href="#about" class="btn btn-ghost">How it works</a>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="stat"><span class="stat-num" data-count="1.01" data-suffix="&times;">0</span><span class="stat-lab">clean-case reproduction</span></div>
+        <div class="stat"><span class="stat-num" data-count="8">0</span><span class="stat-lab">molecules benchmarked</span></div>
+        <div class="stat"><span class="stat-num" data-count="3">0</span><span class="stat-lab">QM levels in pipeline</span></div>
+        <div class="stat"><span class="stat-num" data-count="5" data-suffix="Z">0</span><span class="stat-lab">basis-set CBS scout</span></div>
+      </div>
+    </div>
+    <a href="#about" class="scroll-hint" aria-hidden="true"><span></span></a>
+  </section>
+
+  <main>
+
+  <!-- WHAT & WHY -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">01 &mdash; Context</span>
+        <h2>What is being computed, and why it matters</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            The hydroxyl radical <strong>OH</strong> is the <em>&ldquo;detergent of the atmosphere&rdquo;</em> &mdash;
+            the main daytime oxidant that breaks down the organic gases we emit. How fast OH attacks a
+            given molecule sets that molecule&rsquo;s <strong>atmospheric lifetime</strong> and feeds directly into
+            models of <strong>ozone</strong> and <strong>aerosol</strong> formation.
+          </p>
+          <p>
+            <strong>JKTS</strong> (Kubečka, Elm <em>et al.</em>) automates the quantum-chemistry workflow that predicts the
+            rate constant <em>k(T)</em> and the per-site <strong>branching ratios</strong> for OH H-abstraction.
+            This project reproduces that tool from its public code, validates it against the paper and
+            against experiment, and lays groundwork to extend it to new atmospheric VOCs.
+          </p>
+          <div class="ratelaw reveal">
+            <div class="ratelaw-eq">
+              k = &kappa; &middot; A &middot; (Q<sub>TS</sub> / Q<sub>reactant</sub>) &middot; exp(&minus;E<sub>a</sub> / RT)
+            </div>
+            <p class="ratelaw-note">Governed <strong>exponentially</strong> by the barrier height E<sub>a</sub> &mdash; small barrier errors become large rate errors.</p>
+          </div>
+        </div>
+
+        <div class="pipeline reveal" aria-label="Computational pipeline">
+          <h3 class="pipeline-title">The pipeline</h3>
+          <ol class="pipe">
+            <li class="pipe-step" style="--i:0">
+              <span class="pipe-dot"></span>
+              <div class="pipe-body"><span class="pipe-stage">SMILES input</span><span class="pipe-tool">molecular structure</span></div>
+            </li>
+            <li class="pipe-step" style="--i:1">
+              <span class="pipe-dot"></span>
+              <div class="pipe-body"><span class="pipe-stage">CREST conformer sampling</span><span class="pipe-tool">GFN2-xTB</span></div>
+            </li>
+            <li class="pipe-step" style="--i:2">
+              <span class="pipe-dot"></span>
+              <div class="pipe-body"><span class="pipe-stage">Gaussian16 geometry + frequencies</span><span class="pipe-tool">&omega;B97X-D / 6-31++G(d,p)</span></div>
+            </li>
+            <li class="pipe-step" style="--i:3">
+              <span class="pipe-dot"></span>
+              <div class="pipe-body"><span class="pipe-stage">ORCA single-point energy</span><span class="pipe-tool">DLPNO-CCSD(T) / aug-cc-pVTZ</span></div>
+            </li>
+            <li class="pipe-step" style="--i:4">
+              <span class="pipe-dot"></span>
+              <div class="pipe-body"><span class="pipe-stage">MC-TST + asymmetric Eckart tunnelling</span><span class="pipe-tool">rate theory</span></div>
+            </li>
+            <li class="pipe-step pipe-final" style="--i:5">
+              <span class="pipe-dot"></span>
+              <div class="pipe-body"><span class="pipe-stage">k(298 K) + branching ratios</span><span class="pipe-tool">output</span></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE PIPELINE -->
+  <section class="section" id="pipeline">
+    <div class="container">
+      <div class="cpipe" id="cpipe-root"></div>
+    </div>
+  </section>
+
+  <!-- REPRODUCTION -->
+  <section class="section section-alt" id="reproduction">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">02 &mdash; Result 1</span>
+        <h2>Reproduction vs the paper</h2>
+        <p class="lead">
+          Ratio of <strong>our k</strong> to the <strong>published k</strong> (1.0&times; = perfect agreement). The clean
+          saturated cases and methanol reproduce essentially exactly &mdash; while alcohols and aldehydes land
+          <strong>12&ndash;30&times; below</strong> the paper, even with complete conformer sets.
+        </p>
+      </div>
+      <div class="card chart-card reveal">
+        <div class="chart-wrap"><canvas id="chartRepro" height="150"></canvas></div>
+        <div class="legend-note">
+          <span class="chip chip-good">&#9679; Clean cases &mdash; reproduced to ~1.0&times;</span>
+          <span class="chip chip-bad">&#9679; Alcohols &amp; aldehydes &mdash; 12&ndash;30&times; low</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VS EXPERIMENT -->
+  <section class="section" id="experiment">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">03 &mdash; Results 2 &amp; 3</span>
+        <h2>Anchoring to experiment</h2>
+        <p class="lead">
+          A three-way comparison of <em>k</em>(298&nbsp;K) &mdash; our reproduction, the paper, and the
+          experimental database (McGillen <em>et al.</em>) &mdash; shows a consistent pattern with
+          <strong>two opposing contributions</strong>.
+        </p>
+      </div>
+
+      <div class="card chart-card reveal">
+        <h3 class="card-title">k(298&nbsp;K) &mdash; ours vs paper vs experiment <span class="muted">(log scale, cm&sup3; molecule&#8315;&sup1; s&#8315;&sup1;)</span></h3>
+        <div class="chart-wrap chart-tall"><canvas id="chartThreeWay"></canvas></div>
+      </div>
+
+      <div class="two-col">
+        <div class="card chart-card reveal">
+          <h3 class="card-title">Paper / experiment ratio <span class="muted">(diverging around 1.0)</span></h3>
+          <div class="chart-wrap"><canvas id="chartDiverge" height="190"></canvas></div>
+        </div>
+        <div class="card explain reveal">
+          <h3 class="card-title">Interpreting the comparison</h3>
+          <p>
+            The published values average <strong>~3&times;</strong> from experiment (MALD = 0.495), with a
+            consistent <strong>direction</strong>:
+          </p>
+          <ul class="explain-list">
+            <li><span class="tag tag-down">Down</span> Barrier height enters <em>exponentially</em>, so a small barrier shift moves <em>all</em> rates together &mdash; consistent with the alkane/methanol side.</li>
+            <li><span class="tag tag-up">Up</span> On the O-bearing molecules the tunnelling factor (&kappa;) is larger, pulling those rates the other way.</li>
+          </ul>
+          <p class="explain-foot">
+            Our reproduction reflects the <strong>barrier</strong> sensitivity but computes <strong>&kappa; &asymp; 1</strong> for the
+            oxygenates &mdash; so our values sit uniformly <strong>0.1&ndash;0.5&times;</strong> of experiment. Reconciling the
+            oxygenate &kappa; is an open question (see roadmap).
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIAGNOSIS -->
+  <section class="section section-alt" id="diagnosis">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">04 &mdash; Result 4 &amp; gap diagnosis</span>
+        <h2>Diagnosing the gap</h2>
+        <p class="lead">
+          Systematic elimination localizes the discrepancy to the <strong>transition-state barrier</strong>,
+          and a coupled-cluster recheck quantifies a general, method-level barrier caveat.
+        </p>
+      </div>
+
+      <div class="two-col">
+        <!-- Elimination graphic -->
+        <div class="card reveal">
+          <h3 class="card-title">Where the alcohol / aldehyde gap is <em>not</em></h3>
+          <ul class="elim">
+            <li class="elim-out">
+              <span class="elim-ico">&#10007;</span>
+              <div><strong>Eckart tunnelling</strong><span>Our &kappa;&asymp;1 follows from the &omega;B97X-D imaginary frequencies at these saddles; reconciling with the published &kappa; is an open question.</span></div>
+            </li>
+            <li class="elim-out">
+              <span class="elim-ico">&#10007;</span>
+              <div><strong>ORCA version</strong><span>5.0.4 &equiv; 6.0.0, bit-identical results.</span></div>
+            </li>
+            <li class="elim-out">
+              <span class="elim-ico">&#10007;</span>
+              <div><strong>H-bonded transition state</strong><span>Refuted &mdash; forcing it raises the barrier ~4 kcal/mol.</span></div>
+            </li>
+            <li class="elim-out">
+              <span class="elim-ico">&#10007;</span>
+              <div><strong>Conventions &amp; thresholds</strong><span>&sigma;<sub>i</sub>, C1, S1 and dedup thresholds all set explicitly.</span></div>
+            </li>
+            <li class="elim-keep">
+              <span class="elim-ico">&#10003;</span>
+              <div><strong>Remaining suspects</strong><span>CREST sampling version (3.0.2 vs paper&rsquo;s 2.12) &amp; the genuine low / submerged-barrier rate-theory regime limit.</span></div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Barrier basis chart -->
+        <div class="card chart-card reveal">
+          <h3 class="card-title">Barrier recheck &mdash; basis-set scout <span class="muted">(propane TS, DLPNO-(T1))</span></h3>
+          <div class="chart-wrap"><canvas id="chartBasis" height="200"></canvas></div>
+          <div class="barrier-notes">
+            <p>
+              The DLPNO-CCSD(T0)/aug-cc-pVTZ barrier sits <strong>~0.85 kcal/mol</strong> above canonical CCSD(T);
+              extending the basis adds another <strong>+0.36</strong> upward (TZ&rarr;crude CBS).
+            </p>
+            <p>
+              Net best-estimate canonical/CBS correction <strong>&asymp; 0.58 kcal/mol &asymp; 2.7&times;</strong> in rate.
+              This is <strong>general</strong> &mdash; it hits clean propane equally, so it is a shared method caveat,
+              not the alcohol/aldehyde-specific gap.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODELLING CONVENTIONS -->
+  <section class="section" id="differences">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">05 &mdash; Modelling conventions</span>
+        <h2>Conventions we set explicitly</h2>
+        <p class="lead">
+          Three modelling conventions we set explicitly in our reproduction &mdash; each affects per-site
+          accounting or the rate prefactor, and each is documented so the pipeline is fully transparent.
+        </p>
+      </div>
+      <div class="cards-3">
+        <div class="card diff-card reveal">
+          <div class="diff-badge">&sigma;<sub>i</sub></div>
+          <h3>Reaction symmetry factor</h3>
+          <p>We apply the Eq.&nbsp;1 reaction symmetry factor explicitly for each site, so equivalent abstraction paths are counted correctly.</p>
+          <span class="diff-status">Set explicitly</span>
+        </div>
+        <div class="card diff-card reveal">
+          <div class="diff-badge">C1</div>
+          <h3>OH electronic partition function</h3>
+          <p>We use the physical &sup2;&Pi; OH electronic partition function (3.019). This is the single correction that brings the clean cases to ~1.0&times;.</p>
+          <span class="diff-status">Set explicitly</span>
+        </div>
+        <div class="card diff-card reveal">
+          <div class="diff-badge">S1</div>
+          <h3>Site classification</h3>
+          <p>We classify carbinol &alpha;-CH&#8322; sites explicitly so per-site accounting stays consistent across molecule types.</p>
+          <span class="diff-status">Set explicitly</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section class="section section-alt" id="roadmap">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">06 &mdash; Status</span>
+        <h2>Status &amp; roadmap</h2>
+      </div>
+      <div class="timeline">
+        <div class="tl-item tl-done reveal">
+          <span class="tl-mark">&#10003;</span>
+          <div class="tl-body">
+            <h3>Reproduced the clean cases</h3>
+            <p>Methane &amp; methanol land at <strong>1.01&times;</strong> after the OH partition-function correction.</p>
+          </div>
+        </div>
+        <div class="tl-item tl-done reveal">
+          <span class="tl-mark">&#10003;</span>
+          <div class="tl-body">
+            <h3>Localized the alcohol / aldehyde gap</h3>
+            <p>Traced to the transition-state barrier; ruled out tunnelling, ORCA version, H-bonded TS, and convention/threshold effects.</p>
+          </div>
+        </div>
+        <div class="tl-item tl-done reveal">
+          <span class="tl-mark">&#10003;</span>
+          <div class="tl-body">
+            <h3>Anchored to experiment</h3>
+            <p>Compared ours / paper / experiment across the set and characterised the pattern.</p>
+          </div>
+        </div>
+        <div class="tl-item tl-pause reveal">
+          <span class="tl-mark">&#9208;</span>
+          <div class="tl-body">
+            <h3>Open chemistry-judgement calls</h3>
+            <p>Obtain matched CREST 2.12 conformers; test capture / variational (VRC-)TST for the low-barrier regime; reconcile the Eckart &kappa; for the oxygenates; coordinate next steps with collaborators.</p>
+          </div>
+        </div>
+        <div class="tl-item tl-next reveal">
+          <span class="tl-mark">&#9654;</span>
+          <div class="tl-body">
+            <h3>Next</h3>
+            <p>Close Phase&nbsp;1, then extend JKTS to new atmospheric VOCs.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <h4>About this study</h4>
+        <p>Reproduction, validation &amp; extension of the JKTS automated OH-radical H-abstraction kinetics tool.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Source tool &amp; paper</h4>
+        <p>Original tool: <strong>JKTS</strong> by Kubečka, Elm <em>et al.</em> &mdash; <a href="https://github.com/kubeckaj/JKCS2.1" target="_blank" rel="noopener">github.com/kubeckaj/JKCS2.1</a></p>
+        <p>Paper: Ayoubi, Hasan, Viegas, Kubečka, Elm, <em>ChemRxiv</em> 2025 &rarr; <em>J. Phys. Chem. A</em> 2026.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Environment</h4>
+        <p>MeluXina (EuroHPC), SLURM. ORCA 6.0.0 / 5.0.4 + Gaussian16. Project p201316.</p>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>Preliminary reproduction study &middot; work in progress.</span>
+      <span class="footer-dim">Static showcase &middot; reproduction &amp; visualisation by Daniel Cregg</span>
+    </div>
+  </footer>
+
+  <!-- Libraries via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.4.0/3Dmol-min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/pipeline.js"></script>
+</body>
+</html>

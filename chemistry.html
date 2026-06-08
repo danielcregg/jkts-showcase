@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OH-Abstraction Kinetics — Computational Chemistry Showcase</title>
+<meta name="description" content="Interactive 3D transition states and reaction kinetics from a quantum-chemistry reproduction of the JKTS OH-abstraction pipeline on the MeluXina supercomputer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/chem.css">
+</head>
+<body>
+<div class="banner">PRELIMINARY REPRODUCTION STUDY · WORK IN PROGRESS</div>
+<nav class="nav"><div class="wrap">
+  <b class="grad">OH&nbsp;·&nbsp;Abstraction Kinetics</b>
+  <div class="links">
+    <a href="#pipeline">Pipeline</a>
+    <a href="#reactions">3D Reactions</a>
+    <a href="#branching">Branching</a>
+    <a href="#experiment">vs Experiment</a>
+    <a href="#ruler">Rate Ruler</a>
+    <a href="#barrier">Barrier</a>
+    <a href="#regimes">Limits</a>
+    <a href="index.html">Overview ↗</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap hero-grid">
+  <div>
+    <div class="eyebrow">Quantum chemistry · reproduced on EuroHPC</div>
+    <h1>Watch the atmosphere's<br><span class="grad">detergent</span> at work.</h1>
+    <p class="lede">The OH radical strips a hydrogen from organic molecules — the first step in how the
+      atmosphere cleans itself. Here are those reactions, computed from first principles, as
+      <b>interactive, animated transition states</b>.</p>
+    <div class="statrow" id="statrow"></div>
+  </div>
+  <div class="viewer-hero reveal">
+    <div id="hero3d" style="position:absolute;inset:0"></div>
+    <div class="cap" id="herocap">loading transition state…</div>
+  </div>
+</div></header>
+
+<main>
+<section id="pipeline"><div class="wrap">
+  <div class="sec-head reveal">
+    <div class="eyebrow">From molecule to rate constant</div>
+    <h2>How a rate is computed</h2>
+    <p>Five stages turn a molecule into a reaction rate, each a separate job on the supercomputer.
+      Step through them — and at the <b>frequency</b> step the transition state comes alive in 3D,
+      animating the exact vibration that carries the hydrogen across.</p>
+  </div>
+  <div class="pipe reveal">
+    <div class="ptrack" id="ptrack"></div>
+    <div class="pipe-body">
+      <div class="pipe-detail" id="pipeDetail"></div>
+      <div class="pipe-view">
+        <div id="pipe3d" style="position:absolute;inset:0"></div>
+        <div class="pipe-view-cap" id="pipeCap"></div>
+        <div class="pipe-auto" id="pipeAuto" title="play / pause">⏸</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="reactions"><div class="wrap">
+  <div class="sec-head reveal">
+    <div class="eyebrow">29 transition states · 350 frequency jobs</div>
+    <h2>The reaction, in three dimensions</h2>
+    <p>Each card is a molecule we studied. Click any abstraction site to open its <b>transition state</b>
+      and animate the <b>imaginary normal mode</b> — the single vibration with a negative force constant
+      that carries the hydrogen from carbon to the incoming OH. Rotate, zoom, inspect.</p>
+  </div>
+  <div class="gal" id="gallery"></div>
+</div></section>
+
+<section id="branching"><div class="wrap">
+  <div class="sec-head reveal">
+    <div class="eyebrow">Which hydrogen?</div>
+    <h2>Branching ratios &amp; tunnelling</h2>
+    <p>For each molecule, which site OH attacks — and how much quantum tunnelling (κ) each site needs.
+      The bars are our computed site branching; κ is the Eckart tunnelling coefficient. Compare our
+      computed κ ≈ 1 with the published values for the oxygenate sites.</p>
+  </div>
+  <div class="branch" id="branchwrap"></div>
+</div></section>
+
+<section id="experiment"><div class="wrap">
+  <div class="sec-head reveal">
+    <div class="eyebrow">Reality check</div>
+    <h2>Ours vs the paper vs experiment</h2>
+    <p>Rate constants at 298 K (log scale). The published method agrees with experiment to a factor of a
+      few — with a <b>direction</b>: under for the alkanes, over for the three oxygenates, where the
+      tunnelling factor is largest. An internally consistent pattern of two opposing contributions.</p>
+  </div>
+  <div class="grid2">
+    <div class="panel reveal"><div class="chart-h"><canvas id="cmpChart"></canvas></div>
+      <div class="cap">k(298 K), cm³ molecule⁻¹ s⁻¹. Source: docs/BENCHMARK_RESULTS.md.</div></div>
+    <div class="panel reveal"><div class="chart-h"><canvas id="errChart"></canvas></div>
+      <div class="cap">Paper ÷ experiment, log₁₀. Above the line = over-prediction; below = under. The
+        over-predicted three are the oxygenate sites where κ differs most.</div></div>
+  </div>
+</div></section>
+
+<section id="ruler"><div class="wrap">
+  <div class="sec-head reveal">
+    <div class="eyebrow">Why a small barrier error is a big rate error</div>
+    <h2>The rate ruler</h2>
+    <p>At 298 K the thermal energy RT is just <b>0.59 kcal/mol</b>. Because the rate depends on the
+      barrier <i>exponentially</i>, a tiny shift in barrier height becomes a large shift in rate. This is
+      why a ≈2 kcal/mol barrier shift produces the 20–30× differences below.</p>
+  </div>
+  <div class="ruler" id="ruler"></div>
+  <p class="cap reveal">k scales as exp(ΔE / RT). The alcohol/aldehyde gaps (≈20–30×) correspond to roughly
+    <b>2 kcal/mol</b> of barrier — within coupled-cluster error bars.</p>
+</div></section>
+
+<section id="barrier"><div class="wrap">
+  <div class="sec-head reveal">
+    <div class="eyebrow">Chasing the basis-set limit</div>
+    <h2>The barrier keeps climbing</h2>
+    <p>We pushed the propane transition-state barrier up the correlation-consistent basis ladder toward the
+      complete-basis-set limit. It rises monotonically — evidence the residual gap lives in the
+      transition-state energy, not in tunnelling or entropy.</p>
+  </div>
+  <div class="panel reveal" style="max-width:760px;margin:0 auto">
+    <div class="chart-h"><canvas id="basisChart"></canvas></div>
+    <div class="cap">Propane TS barrier (kcal/mol) vs basis. Source: docs/BARRIER_RECHECK.md.</div>
+  </div>
+</div></section>
+
+<section id="regimes"><div class="wrap">
+  <div class="sec-head reveal">
+    <div class="eyebrow">Honest about the edges</div>
+    <h2>Where the method is solid — and where questions remain</h2>
+    <p>A reproduction is only trustworthy if it shows its limits. Three regimes emerged.</p>
+  </div>
+  <div class="wall">
+    <div class="fcard ok reveal"><h4>✓ Clean &amp; reproducible</h4>
+      <p class="muted">Saturated hydrocarbons &amp; methanol land on the paper to ~1.0× once the OH
+        electronic partition function is corrected.</p>
+      <ul><li>methane 1.01×</li><li>methanol 1.01×</li><li>ethane, propane within ~1.5×</li></ul></div>
+    <div class="fcard warn reveal"><h4>⚠ Floppy conformer sampling</h4>
+      <p class="muted">Larger flexible molecules are sensitive to conformer search; CREST version
+        differences (2.12 vs 3.0.2) move the answer.</p>
+      <ul><li>1-propanol, n-butanol</li><li>partial site sets → lower bounds</li><li>open chemistry question</li></ul></div>
+    <div class="fcard bad reveal"><h4>⚠ Low / submerged barriers</h4>
+      <p class="muted">Near-zero and negative barriers break 1-D transition-state theory + Eckart
+        tunnelling; capture / variational TST is the textbook remedy.</p>
+      <ul><li>ethanol-α, acetaldehyde-CHO</li><li>propionaldehyde-CHO</li><li>κ ≈ 1 here; published κ differs — open question</li></ul></div>
+  </div>
+</div></section>
+</main>
+
+<!-- 3D modal -->
+<div class="modal" id="modal"><div class="card">
+  <div class="vbox"><div class="x" id="closeModal">×</div><div id="modal3d" style="position:absolute;inset:0"></div></div>
+  <div class="meta" id="modalMeta"></div>
+</div></div>
+
+<footer><div class="wrap">
+  <p><b>Reproduction &amp; visualisation:</b> Daniel Cregg (computing/HPC). Quantum chemistry on the
+    <b>MeluXina</b> EuroHPC system (ORCA, Gaussian16; project p201316).</p>
+  <p>Underlying tool: <b>JKTS</b> (Ayoubi, Hasan, Viegas, Kubečka, Elm — ChemRxiv 2025 → <i>J. Phys. Chem.
+    A</i> 2026), <a href="https://github.com/kubeckaj/JKCS2.1">github.com/kubeckaj/JKCS2.1</a>. Experimental
+    rates: McGillen et al. evaluated database. All structures &amp; rates are our computed values; differences
+    from JKTS are reproduction findings under active study.</p>
+  <p class="dim">3D: 3Dmol.js · charts: Chart.js · structures from real Gaussian16 frequency jobs. Preliminary reproduction study, work in progress.</p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.4.0/3Dmol-min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/js/chem.js"></script>
+</body>
+</html>
